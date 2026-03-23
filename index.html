@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y-Pro</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6fb;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(45deg,#4facfe,#00f2fe);
+  padding:20px;
+  color:white;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* SEARCH */
+.search-box{
+  margin:15px;
+  padding:12px;
+  width:90%;
+  border-radius:25px;
+  border:none;
+  font-size:16px;
+}
+
+/* SERVICES GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:15px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+
+.card img{
+  width:60px;
+}
+
+.card p{
+  margin-top:10px;
+  font-weight:bold;
+}
+
+/* DETAILS PAGE */
+.details{
+  display:none;
+  padding:15px;
+}
+
+.person{
+  background:white;
+  padding:15px;
+  margin:10px 0;
+  border-radius:12px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+button{
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  margin-top:5px;
+  cursor:pointer;
+}
+
+.call{
+  background:#4CAF50;
+  color:white;
+}
+
+.whatsapp{
+  background:#25D366;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  🔧 Y-Pro Service
+</div>
+
+<input class="search-box" placeholder="Search services...">
+
+<div id="home" class="grid">
+
+  <div class="card" onclick="showService('Electrician')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1048/1048315.png">
+    <p>Electrician</p>
+  </div>
+
+  <div class="card" onclick="showService('Plumber')">
+    <img src="https://cdn-icons-png.flaticon.com/512/3063/3063823.png">
+    <p>Plumber</p>
+  </div>
+
+  <div class="card" onclick="showService('Babysitter')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946429.png">
+    <p>Babysitter</p>
+  </div>
+
+  <div class="card" onclick="showService('Cleaning')">
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+    <p>Cleaning</p>
+  </div>
+
+</div>
+
+<div id="details" class="details"></div>
+
+<script>
+
+function showService(type){
+  document.getElementById("home").style.display="none";
+  let box = document.getElementById("details");
+  box.style.display="block";
+
+  box.innerHTML = `
+    <h2>${type} Services</h2>
+
+    <div class="person">
+      <b>Rahul</b><br>
+      ⏱️ 20 mins away <br>
+      ⭐ 4.8 rating <br>
+      <button class="call">Call</button>
+      <button class="whatsapp">WhatsApp</button>
+    </div>
+
+    <div class="person">
+      <b>Amit</b><br>
+      ⏱️ 30 mins away <br>
+      ⭐ 4.5 rating <br>
+      <button class="call">Call</button>
+      <button class="whatsapp">WhatsApp</button>
+    </div>
+
+    <button onclick="goBack()">⬅ Back</button>
+  `;
+}
+
+function goBack(){
+  document.getElementById("home").style.display="grid";
+  document.getElementById("details").style.display="none";
+}
+
+/* DEMO OTP */
+function sendOTP(){
+  let otp = Math.floor(1000 + Math.random() * 9000);
+  alert("Your OTP is: " + otp);
+}
+
+</script>
+
+</body>
+</html>
